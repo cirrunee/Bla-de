@@ -1,0 +1,138 @@
+<Window
+    x:Class="Blade.UI.Elements.Boot.BootSplash"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="BLADE"
+    Width="560"
+    Height="320"
+    AllowsTransparency="True"
+    Background="Transparent"
+    ResizeMode="NoResize"
+    ShowInTaskbar="False"
+    Topmost="True"
+    WindowStartupLocation="CenterScreen"
+    WindowStyle="None"
+    MouseLeftButtonUp="Skip_Click"
+    KeyDown="Skip_Key"
+    mc:Ignorable="d">
+
+    <Border x:Name="Root"
+            CornerRadius="18"
+            Background="#F00A0A0F"
+            BorderBrush="#22FFFFFF"
+            BorderThickness="1"
+            ClipToBounds="True">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="42" ShadowDepth="10" Direction="270" Opacity="0.7" Color="Black" />
+        </Border.Effect>
+
+        <Grid>
+            <!-- ══ BOOT VIDEO (shown only when a video file is present) ══ -->
+            <MediaElement x:Name="BootVideo"
+                          LoadedBehavior="Manual"
+                          UnloadedBehavior="Stop"
+                          Stretch="UniformToFill"
+                          Visibility="Collapsed"
+                          MediaEnded="Video_Ended"
+                          MediaFailed="Video_Failed" />
+
+            <!-- ══ FALLBACK ANIMATED LOGO ══ -->
+            <Grid x:Name="LogoStage">
+                <!-- soft accent glow -->
+                <Ellipse x:Name="Glow"
+                         Width="320" Height="320"
+                         Opacity="0.35"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center">
+                    <Ellipse.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop x:Name="GlowInner" Offset="0" Color="#7C5CFF" />
+                            <GradientStop x:Name="GlowOuter" Offset="1" Color="#007C5CFF" />
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <!-- blade mark -->
+                    <Path x:Name="Mark"
+                          Width="46" Height="70"
+                          Stretch="Fill"
+                          HorizontalAlignment="Center"
+                          RenderTransformOrigin="0.5,0.5"
+                          Data="M 10,0 L 16,10 L 13,25 L 10,30 L 7,25 L 4,10 Z">
+                        <Path.Fill>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0.4,1">
+                                <GradientStop x:Name="MarkTop" Offset="0" Color="#FFFFFF" />
+                                <GradientStop x:Name="MarkBottom" Offset="1" Color="#C9A9FF" />
+                            </LinearGradientBrush>
+                        </Path.Fill>
+                        <Path.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform x:Name="MarkScale" ScaleX="0.7" ScaleY="0.7" />
+                                <TranslateTransform x:Name="MarkSlide" Y="10" />
+                            </TransformGroup>
+                        </Path.RenderTransform>
+                    </Path>
+
+                    <TextBlock x:Name="Wordmark"
+                               Margin="0,18,0,0"
+                               HorizontalAlignment="Center"
+                               FontSize="34"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               Opacity="0"
+                               Text="BLADE" />
+
+                    <TextBlock x:Name="Tagline"
+                               Margin="0,3,0,0"
+                               HorizontalAlignment="Center"
+                               FontSize="10.5"
+                               FontWeight="SemiBold"
+                               Opacity="0"
+                               Foreground="White"
+                               Text="BLADE BALL BOOTSTRAPPER" />
+                </StackPanel>
+            </Grid>
+
+            <!-- ══ LOADING BAR + STATUS (over video or logo) ══ -->
+            <StackPanel VerticalAlignment="Bottom" Margin="30,0,30,26">
+                <TextBlock x:Name="StatusText"
+                           Margin="1,0,0,8"
+                           FontSize="10.5"
+                           FontWeight="SemiBold"
+                           Opacity="0.55"
+                           Foreground="White"
+                           Text="STARTING UP" />
+
+                <!-- indeterminate sweep track -->
+                <Border Height="3" CornerRadius="2" Background="#1FFFFFFF" ClipToBounds="True">
+                    <Border x:Name="ProgressSweep"
+                            Width="150"
+                            HorizontalAlignment="Left"
+                            CornerRadius="2">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Offset="0" Color="#007C5CFF" />
+                                <GradientStop x:Name="SweepMid" Offset="0.5" Color="#7C5CFF" />
+                                <GradientStop Offset="1" Color="#007C5CFF" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.RenderTransform>
+                            <TranslateTransform x:Name="SweepSlide" X="-160" />
+                        </Border.RenderTransform>
+                    </Border>
+                </Border>
+            </StackPanel>
+
+            <TextBlock HorizontalAlignment="Right"
+                       VerticalAlignment="Top"
+                       Margin="0,14,18,0"
+                       FontSize="9.5"
+                       Opacity="0.3"
+                       Foreground="White"
+                       Text="click to skip" />
+        </Grid>
+    </Border>
+</Window>

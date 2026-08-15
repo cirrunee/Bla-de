@@ -1,0 +1,71 @@
+<ui:UiPage
+    x:Class="Blade.UI.Elements.Settings.Pages.SkinsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    Title="Skins"
+    d:DesignHeight="620"
+    d:DesignWidth="900"
+    Scrollable="True"
+    mc:Ignorable="d">
+
+    <ui:UiPage.Resources>
+        <Style x:Key="SkinCard" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Margin" Value="0,0,14,14" />
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX" To="1.035" Duration="0:0:0.13" />
+                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY" To="1.035" Duration="0:0:0.13" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX" To="1" Duration="0:0:0.13" />
+                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY" To="1" Duration="0:0:0.13" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </ui:UiPage.Resources>
+
+    <StackPanel Margin="2,2,16,24">
+        <TextBlock FontSize="22" FontWeight="Bold" Text="Skins" />
+        <TextBlock
+            Margin="0,2,0,14"
+            Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+            Text="Pick a colourway for your home screen. Every skin recolours the backdrop, the logo and the whole app grid as one matching set."
+            TextWrapping="Wrap" />
+
+        <WrapPanel x:Name="SkinHost" Orientation="Horizontal" />
+
+        <ui:InfoBar
+            x:Name="SkinBar"
+            Margin="0,6,0,0"
+            IsClosable="True"
+            IsOpen="False"
+            Severity="Success" />
+    </StackPanel>
+</ui:UiPage>

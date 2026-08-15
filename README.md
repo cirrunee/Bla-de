@@ -88,7 +88,7 @@ objects, which in Blade Ball shows up as a laggy, teleporting ball.
 ```bash
 git clone --recurse-submodules https://github.com/Qpinned/Bla-de.git
 cd Blade
-dotnet publish Qstrap/Qstrap.csproj -c Release -o publish
+dotnet publish Blade/Blade.csproj -c Release -o publish
 ```
 
 Requires the **.NET 10 SDK**. The output is a single self-contained `.exe`.
