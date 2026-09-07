@@ -20,8 +20,8 @@
 </p>
 
 <p align="center">
-  <a href="https://www.tiktok.com/@qpinned">TikTok</a> ·
-  Discord <b>@qpinned</b>
+  <a href="https://www.tiktok.com/@varsier">TikTok</a> ·
+  Discord <b>@cirrune</b>
 </p>
 
 <p align="center">
