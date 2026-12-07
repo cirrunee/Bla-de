@@ -58,7 +58,8 @@
     <PackageReference Include="System.ValueTuple" />
   </ItemGroup>
 
-  <ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::VersionLessThan('$(NETCoreSdkVersion)', '8.0'))">
+    <!-- .NET 8 and later use the SourceLink tasks serviced with the SDK. -->
     <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
   </ItemGroup>
 
